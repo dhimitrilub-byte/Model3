@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Paneli i Administratorit</h2>
+        <a href="{{ url_for('register_user') }}" class="btn btn-success mb-3">Regjistro Përdorues të Ri</a>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Emri i Përdoruesit</th>
+                    <th>Email</th>
+                    <th>Roli</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td><span class="badge bg-{{ 'primary' if user.role == 'admin' else ('info' if user.role == 'pedagog' else 'secondary') }}">{{ user.role | capitalize }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

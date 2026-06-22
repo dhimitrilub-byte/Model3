@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h2>Paneli i Studentit</h2>
+        <hr>
+    </div>
+
+    <div class="col-md-8">
+        <h4>Materialet Mësimore</h4>
+        {% if materials %}
+            {% for material in materials %}
+            <div class="card mb-3">
+                <div class="card-header bg-light">
+                    <strong>{{ material.author.username }}</strong> postoi një <span class="badge bg-secondary">{{ material.type | capitalize }}</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ material.title }}</h5>
+                    <p class="card-text">{{ material.content }}</p>
+                </div>
+                <div class="card-footer text-muted">
+                    Postuar më: {{ material.date_posted.strftime('%Y-%m-%d %H:%M') }}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Nuk ka materiale mësimore për momentin.</p>
+        {% endif %}
+    </div>
+
+    <div class="col-md-4">
+        <h4>Njoftime nga Pedagogët</h4>
+        {% if announcements %}
+            {% for announcement in announcements %}
+            <div class="card mb-3 border-info">
+                <div class="card-body">
+                    <h5 class="card-title text-info">{{ announcement.title }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">Nga: {{ announcement.author.username }} | {{ announcement.date_posted.strftime('%Y-%m-%d') }}</h6>
+                    <p class="card-text">{{ announcement.content }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Nuk ka njoftime për momentin.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
